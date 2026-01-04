@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Öğretmen Paneli - Dijital Sınav Platformu{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h1>Öğretmen Paneli</h1>
+    <p class="welcome-text">Hoş geldiniz, {{ session.teacher_username }}!</p>
+    
+    <div class="dashboard-actions">
+        <a href="{{ url_for('create_exam') }}" class="btn btn-primary">Yeni Sınav Oluştur</a>
+    </div>
+
+    <h2>Oluşturduğum Sınavlar</h2>
+    {% if exams %}
+        <div class="exam-list">
+            {% for exam in exams %}
+                <div class="exam-card">
+                    <div class="exam-header">
+                        <h3>{{ exam.title }}</h3>
+                        <span class="exam-code">Kod: {{ exam.code }}</span>
+                    </div>
+                    <div class="exam-info">
+                        <p><strong>Oluşturulma Tarihi:</strong> {{ exam.created_at.strftime('%d.%m.%Y %H:%M') }}</p>
+                    </div>
+                    <div class="exam-actions">
+                        <a href="{{ url_for('exam_results', exam_id=exam.id) }}" class="btn btn-secondary">Sonuçları Görüntüle</a>
+                        <a href="{{ url_for('delete_exam', exam_id=exam.id) }}" class="btn btn-danger" onclick="return confirm('Bu sınavı silmek istediğinize emin misiniz? Bu işlem geri alınamaz!')">Sil</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="no-data">Henüz sınav oluşturmadınız.</p>
+    {% endif %}
+</div>
+{% endblock %}
+
+
+
+

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Profilim - Dijital Sınav Platformu{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h1>Profilim</h1>
+    <p class="welcome-text">Hoş geldiniz, {{ session.student_username }}!</p>
+    
+    <h2>Sınav Geçmişim</h2>
+    {% if exams %}
+        <div class="profile-exam-list">
+            {% for exam in exams %}
+                <div class="profile-exam-item">
+                    <div class="profile-exam-title">{{ exam.title }}</div>
+                    <div class="profile-exam-score">
+                        {% if exam.score is not none %}
+                            <span class="score-value">{{ "%.2f"|format(exam.score) }}</span>
+                            <span class="score-max">/ 100</span>
+                        {% else %}
+                            <span class="score-pending">Beklemede</span>
+                        {% endif %}
+                    </div>
+                    <div class="profile-exam-action">
+                        {% if exam.score is not none %}
+                            <a href="{{ url_for('view_result', exam_id=exam.id) }}" class="btn btn-secondary btn-small">Sonuçlar</a>
+                        {% else %}
+                            <a href="{{ url_for('take_exam', exam_id=exam.id) }}" class="btn btn-primary btn-small">Çöz</a>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="no-data">Henüz hiçbir sınava kayıt olmadınız.</p>
+    {% endif %}
+    
+    <div class="dashboard-actions" style="margin-top: 30px;">
+        <a href="{{ url_for('student_dashboard') }}" class="btn btn-primary">Ana Sayfaya Dön</a>
+    </div>
+</div>
+{% endblock %}
+

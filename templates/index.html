@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="welcome-page">
+    <h1>Dijital Sınav Platformu'na Hoş Geldiniz</h1>
+    <p class="subtitle">Öğretmenler sınav oluşturabilir, öğrenciler sınavlara katılabilir</p>
+    
+    <div class="login-options">
+        <div class="login-card">
+            <h2>Öğretmen Girişi</h2>
+            <p>Sınav oluşturun ve sonuçları görüntüleyin</p>
+            <a href="{{ url_for('teacher_login') }}" class="btn btn-primary">Öğretmen Girişi</a>
+        </div>
+        
+        <div class="login-card">
+            <h2>Öğrenci Girişi</h2>
+            <p>Sınav kodunu girerek sınavlara katılın</p>
+            <a href="{{ url_for('student_login') }}" class="btn btn-secondary">Öğrenci Girişi</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+
+

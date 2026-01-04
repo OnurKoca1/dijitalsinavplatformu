@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Sınava Kayıt Ol - Dijital Sınav Platformu{% endblock %}
+
+{% block content %}
+<div class="register-exam">
+    <h1>Sınava Kayıt Ol</h1>
+    <p>Sınav kodunu girerek sınava kayıt olabilirsiniz.</p>
+    
+    <form method="POST" action="{{ url_for('register_exam') }}" class="register-form">
+        <div class="form-group">
+            <label for="exam_code">Sınav Kodu</label>
+            <input type="text" id="exam_code" name="exam_code" required 
+                   placeholder="Örn: ABC123" maxlength="10" style="text-transform: uppercase;">
+            <small>Sınav kodunu öğretmeninizden alın.</small>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Kayıt Ol</button>
+            <a href="{{ url_for('student_dashboard') }}" class="btn btn-outline">Geri Dön</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+
+
+

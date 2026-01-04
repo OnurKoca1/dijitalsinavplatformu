@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}{{ exam.title }} - Sonuçlar{% endblock %}
+
+{% block content %}
+<div class="view-result">
+    <h1>{{ exam.title }} - Sonuçlar</h1>
+    
+    <div class="result-summary">
+        <div class="score-card">
+            <h2>Puanınız</h2>
+            <div class="score-value">{{ "%.2f"|format(result.score) }}</div>
+            <p class="score-label">/ 100</p>
+        </div>
+        <div class="result-info">
+            <p><strong>Tamamlanma Tarihi:</strong> {{ result.completed_at.strftime('%d.%m.%Y %H:%M') }}</p>
+            <p><strong>Sınav Kodu:</strong> {{ exam.code }}</p>
+        </div>
+    </div>
+
+    <h2>Detaylı Sonuçlar</h2>
+    <div class="questions-review">
+        {% for question in questions %}
+            <div class="question-review">
+                <h3>Soru {{ loop.index }}</h3>
+                <p class="question-text">{{ question.question_text }}</p>
+                {% if question.image_path %}
+                    <div class="question-image">
+                        <img src="{{ url_for('static', filename=question.image_path) }}" alt="Soru görseli" style="max-width: 100%; height: auto; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    </div>
+                {% endif %}
+                
+                <div class="options-review">
+                    {% set student_answer = student_answers.get(question.id, '') %}
+                    {% set is_correct = student_answer == question.correct_answer %}
+                    
+                    <div class="option {% if question.correct_answer == 'A' %}correct-answer{% endif %} {% if student_answer == 'A' %}student-answer{% endif %}">
+                        A) {{ question.option_a }}
+                        {% if question.correct_answer == 'A' %}<span class="badge-correct">✓ Doğru Cevap</span>{% endif %}
+                        {% if student_answer == 'A' and not is_correct %}<span class="badge-wrong">✗ Sizin Cevabınız</span>{% endif %}
+                    </div>
+                    <div class="option {% if question.correct_answer == 'B' %}correct-answer{% endif %} {% if student_answer == 'B' %}student-answer{% endif %}">
+                        B) {{ question.option_b }}
+                        {% if question.correct_answer == 'B' %}<span class="badge-correct">✓ Doğru Cevap</span>{% endif %}
+                        {% if student_answer == 'B' and not is_correct %}<span class="badge-wrong">✗ Sizin Cevabınız</span>{% endif %}
+                    </div>
+                    <div class="option {% if question.correct_answer == 'C' %}correct-answer{% endif %} {% if student_answer == 'C' %}student-answer{% endif %}">
+                        C) {{ question.option_c }}
+                        {% if question.correct_answer == 'C' %}<span class="badge-correct">✓ Doğru Cevap</span>{% endif %}
+                        {% if student_answer == 'C' and not is_correct %}<span class="badge-wrong">✗ Sizin Cevabınız</span>{% endif %}
+                    </div>
+                    <div class="option {% if question.correct_answer == 'D' %}correct-answer{% endif %} {% if student_answer == 'D' %}student-answer{% endif %}">
+                        D) {{ question.option_d }}
+                        {% if question.correct_answer == 'D' %}<span class="badge-correct">✓ Doğru Cevap</span>{% endif %}
+                        {% if student_answer == 'D' and not is_correct %}<span class="badge-wrong">✗ Sizin Cevabınız</span>{% endif %}
+                    </div>
+                </div>
+                
+                <div class="answer-status">
+                    {% if is_correct %}
+                        <span class="status-correct">✓ Doğru Cevap Verdiniz</span>
+                    {% else %}
+                        <span class="status-wrong">✗ Yanlış Cevap</span>
+                        <span class="status-info">Sizin Cevabınız: {{ student_answer if student_answer else 'Boş' }}, Doğru Cevap: {{ question.correct_answer }}</span>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    
+    <div class="form-actions">
+        <a href="{{ url_for('student_dashboard') }}" class="btn btn-primary">Panele Dön</a>
+    </div>
+</div>
+{% endblock %}
+
+
+
+

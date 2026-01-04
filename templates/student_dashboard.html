@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Öğrenci Paneli - Dijital Sınav Platformu{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h1>Öğrenci Paneli</h1>
+    <p class="welcome-text">Hoş geldiniz, {{ session.student_username }}!</p>
+    
+    <div class="dashboard-actions">
+        <a href="{{ url_for('register_exam') }}" class="btn btn-primary">Sınava Kayıt Ol</a>
+    </div>
+
+    <h2>Kayıt Olduğum Sınavlar</h2>
+    {% if exams %}
+        <div class="exam-list">
+            {% for exam in exams %}
+                <div class="exam-card">
+                    <div class="exam-header">
+                        <h3>{{ exam.title }}</h3>
+                        {% if exam.score is not none %}
+                            <span class="badge badge-success">Tamamlandı</span>
+                        {% else %}
+                            <span class="badge badge-warning">Beklemede</span>
+                        {% endif %}
+                    </div>
+                    <div class="exam-info">
+                        {% if exam.start_time %}
+                            <p><strong>Başlama Tarihi:</strong> {{ exam.start_time.strftime('%d.%m.%Y %H:%M') }}</p>
+                        {% endif %}
+                        {% if exam.end_time %}
+                            <p><strong>Bitiş Tarihi:</strong> {{ exam.end_time.strftime('%d.%m.%Y %H:%M') }}</p>
+                        {% endif %}
+                        {% if exam.score is not none %}
+                            <p><strong>Puan:</strong> {{ "%.2f"|format(exam.score) }} / 100</p>
+                            <p><strong>Tamamlanma Tarihi:</strong> {{ exam.completed_at.strftime('%d.%m.%Y %H:%M') }}</p>
+                        {% else %}
+                            {% if exam.is_ended %}
+                                <p class="exam-ended"><strong>❌ Sınav süresi doldu</strong></p>
+                            {% elif not exam.can_start %}
+                                <p class="exam-waiting"><strong>⏰ Sınav henüz başlamadı</strong></p>
+                            {% else %}
+                                <p class="exam-active"><strong>✅ Sınav başladı - Çözebilirsiniz</strong></p>
+                            {% endif %}
+                        {% endif %}
+                    </div>
+                    <div class="exam-actions">
+                        {% if exam.score is none %}
+                            {% if exam.can_start and not exam.is_ended %}
+                                <a href="{{ url_for('take_exam', exam_id=exam.id) }}" class="btn btn-primary">Sınavı Çöz</a>
+                            {% else %}
+                                <button class="btn btn-secondary" disabled>
+                                    {% if exam.is_ended %}Sınav Süresi Doldu
+                                    {% else %}Sınav Henüz Başlamadı{% endif %}
+                                </button>
+                            {% endif %}
+                        {% else %}
+                            <a href="{{ url_for('view_result', exam_id=exam.id) }}" class="btn btn-secondary">Sonuçları Görüntüle</a>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="no-data">Henüz hiçbir sınava kayıt olmadınız.</p>
+    {% endif %}
+</div>
+{% endblock %}
+
+
+
+

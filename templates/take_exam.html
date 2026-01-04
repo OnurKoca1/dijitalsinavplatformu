@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}{{ exam.title }} - Sınav{% endblock %}
+
+{% block content %}
+<div class="take-exam">
+    <h1>{{ exam.title }}</h1>
+    <p class="exam-info">Sınav Kodu: <strong>{{ exam.code }}</strong></p>
+    <p class="warning">Lütfen tüm soruları cevaplayın. Sınavı gönderdikten sonra değişiklik yapamazsınız.</p>
+    
+    <form method="POST" action="{{ url_for('submit_exam', exam_id=exam.id) }}" id="examForm">
+        {% for question in questions %}
+            <div class="question-block">
+                <h3>Soru {{ loop.index }}</h3>
+                <p class="question-text">{{ question.question_text }}</p>
+                {% if question.image_path %}
+                    <div class="question-image">
+                        <img src="{{ url_for('static', filename=question.image_path) }}" alt="Soru görseli" style="max-width: 100%; height: auto; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    </div>
+                {% endif %}
+                
+                <div class="options-list">
+                    <label class="option-item">
+                        <input type="radio" name="answer_{{ question.id }}" value="A" required>
+                        <span>A) {{ question.option_a }}</span>
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="answer_{{ question.id }}" value="B" required>
+                        <span>B) {{ question.option_b }}</span>
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="answer_{{ question.id }}" value="C" required>
+                        <span>C) {{ question.option_c }}</span>
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="answer_{{ question.id }}" value="D" required>
+                        <span>D) {{ question.option_d }}</span>
+                    </label>
+                </div>
+            </div>
+        {% endfor %}
+        
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-large" onclick="return confirm('Sınavı göndermek istediğinize emin misiniz?')">Sınavı Gönder</button>
+            <a href="{{ url_for('student_dashboard') }}" class="btn btn-outline">İptal</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+
+
+

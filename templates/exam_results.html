@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}{{ exam.title }} - Sonuçlar{% endblock %}
+
+{% block content %}
+<div class="exam-results">
+    <h1>{{ exam.title }} - Sonuçlar</h1>
+    <p class="exam-info">Sınav Kodu: <strong>{{ exam.code }}</strong></p>
+    
+    {% if results %}
+        <div class="results-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Öğrenci Adı</th>
+                        <th>Kullanıcı Adı</th>
+                        <th>Puan</th>
+                        <th>Tamamlanma Tarihi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for result in results %}
+                        <tr>
+                            <td>{{ result.name or 'Belirtilmemiş' }}</td>
+                            <td>{{ result.username }}</td>
+                            <td class="score-cell">{{ "%.2f"|format(result.score) }}</td>
+                            <td>{{ result.completed_at.strftime('%d.%m.%Y %H:%M') }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="statistics">
+            <h2>İstatistikler</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <strong>Toplam Katılımcı:</strong> {{ stats.total }}
+                </div>
+                <div class="stat-item">
+                    <strong>Ortalama Puan:</strong> 
+                    {{ "%.2f"|format(stats.average) }}
+                </div>
+                <div class="stat-item">
+                    <strong>En Yüksek Puan:</strong> 
+                    {{ "%.2f"|format(stats.max) if stats.max > 0 else 'N/A' }}
+                </div>
+                <div class="stat-item">
+                    <strong>En Düşük Puan:</strong> 
+                    {{ "%.2f"|format(stats.min) if stats.min > 0 else 'N/A' }}
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <p class="no-data">Bu sınava henüz katılım olmamıştır.</p>
+    {% endif %}
+    
+    <div class="form-actions">
+        <a href="{{ url_for('teacher_dashboard') }}" class="btn btn-primary">Panele Dön</a>
+    </div>
+</div>
+{% endblock %}
+

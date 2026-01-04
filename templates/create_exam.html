@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block title %}Sınav Oluştur - Dijital Sınav Platformu{% endblock %}
+
+{% block content %}
+<div class="create-exam">
+    <h1>Yeni Sınav Oluştur</h1>
+    
+    <form method="POST" action="{{ url_for('create_exam') }}" id="examForm" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="exam_title">Sınav Başlığı</label>
+            <input type="text" id="exam_title" name="exam_title" required placeholder="Örn: Matematik Vize Sınavı">
+        </div>
+
+        <div class="form-group">
+            <label for="start_time">Sınav Başlama Tarihi ve Saati</label>
+            <input type="datetime-local" id="start_time" name="start_time" required>
+            <small>Sınavın başlayacağı tarih ve saat</small>
+        </div>
+
+        <div class="form-group">
+            <label for="end_time">Sınav Bitiş Tarihi ve Saati (İsteğe Bağlı)</label>
+            <input type="datetime-local" id="end_time" name="end_time">
+            <small>Boş bırakılırsa sınav süresiz olur</small>
+        </div>
+
+        <div id="questions-container">
+            <h2>Sorular</h2>
+            <div class="question-item" data-question-index="0">
+                <h3>Soru 1</h3>
+                <div class="form-group">
+                    <label>Soru Metni</label>
+                    <textarea name="question_text" rows="3" required placeholder="Soru metnini buraya yazın"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Soru Fotoğrafı (İsteğe Bağlı)</label>
+                    <input type="file" name="question_image" accept="image/*">
+                    <small>PNG, JPG, JPEG, GIF veya WEBP formatında (Max: 16MB)</small>
+                </div>
+                <div class="options-grid">
+                    <div class="form-group">
+                        <label>A) Seçenek</label>
+                        <input type="text" name="option_a" required>
+                    </div>
+                    <div class="form-group">
+                        <label>B) Seçenek</label>
+                        <input type="text" name="option_b" required>
+                    </div>
+                    <div class="form-group">
+                        <label>C) Seçenek</label>
+                        <input type="text" name="option_c" required>
+                    </div>
+                    <div class="form-group">
+                        <label>D) Seçenek</label>
+                        <input type="text" name="option_d" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Doğru Cevap</label>
+                    <select name="correct_answer" required>
+                        <option value="">Seçiniz</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                        <option value="D">D</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="button" class="btn btn-secondary" onclick="addQuestion()">Soru Ekle</button>
+            <button type="submit" class="btn btn-primary">Sınavı Oluştur</button>
+            <a href="{{ url_for('teacher_dashboard') }}" class="btn btn-outline">İptal</a>
+        </div>
+    </form>
+</div>
+
+<script>
+let questionIndex = 1;
+
+function addQuestion() {
+    const container = document.getElementById('questions-container');
+    const newQuestion = document.createElement('div');
+    newQuestion.className = 'question-item';
+    newQuestion.setAttribute('data-question-index', questionIndex);
+    
+    newQuestion.innerHTML = `
+        <h3>Soru ${questionIndex + 1} <button type="button" class="btn-remove" onclick="removeQuestion(this)">Kaldır</button></h3>
+        <div class="form-group">
+            <label>Soru Metni</label>
+            <textarea name="question_text" rows="3" required placeholder="Soru metnini buraya yazın"></textarea>
+        </div>
+        <div class="form-group">
+            <label>Soru Fotoğrafı (İsteğe Bağlı)</label>
+            <input type="file" name="question_image" accept="image/*">
+            <small>PNG, JPG, JPEG, GIF veya WEBP formatında (Max: 16MB)</small>
+        </div>
+        <div class="options-grid">
+            <div class="form-group">
+                <label>A) Seçenek</label>
+                <input type="text" name="option_a" required>
+            </div>
+            <div class="form-group">
+                <label>B) Seçenek</label>
+                <input type="text" name="option_b" required>
+            </div>
+            <div class="form-group">
+                <label>C) Seçenek</label>
+                <input type="text" name="option_c" required>
+            </div>
+            <div class="form-group">
+                <label>D) Seçenek</label>
+                <input type="text" name="option_d" required>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Doğru Cevap</label>
+            <select name="correct_answer" required>
+                <option value="">Seçiniz</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+            </select>
+        </div>
+    `;
+    
+    container.appendChild(newQuestion);
+    questionIndex++;
+}
+
+function removeQuestion(button) {
+    const questionItem = button.closest('.question-item');
+    questionItem.remove();
+}
+</script>
+{% endblock %}
+
+
+
+
